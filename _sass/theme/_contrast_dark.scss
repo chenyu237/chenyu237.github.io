@@ -35,7 +35,7 @@ $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
 /* Dark theme for the site */
-html[data-theme="dark"] {
+html[data-profile-mode="dark"] {
   --global-base-color                 : #{$primary-color};
   --global-bg-color                   : #{$background};
   --global-footer-bg-color            : #{$footer};
@@ -58,18 +58,18 @@ html[data-theme="dark"] {
 }
 
 /* Text selection styling for dark theme */
-html[data-theme="dark"] ::selection {
+html[data-profile-mode="dark"] ::selection {
   background-color: var(--global-selection-bg-color);
   color: var(--global-selection-text-color);
 }
 
-html[data-theme="dark"] ::-moz-selection {
+html[data-profile-mode="dark"] ::-moz-selection {
   background-color: var(--global-selection-bg-color);
   color: var(--global-selection-text-color);
 }
 
 /* Override notice colors for high contrast in dark mode */
-html[data-theme="dark"] {
+html[data-profile-mode="dark"] {
   .page__content {
     .notice,
     .notice--primary,

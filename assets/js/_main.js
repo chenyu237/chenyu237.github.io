@@ -11,16 +11,16 @@ const MERMAID_URL = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.mi
 
 // New tabs default to dark. The head restores a tab's theme before first paint.
 function determineComputedTheme() {
-  return document.documentElement.dataset.theme;
+  return document.documentElement.dataset.profileMode;
 }
 
 // Toggle the theme manually
 function toggleTheme() {
   const root = document.documentElement;
-  root.dataset.theme = determineComputedTheme() === "dark" ? "light" : "dark";
+  root.dataset.profileMode = determineComputedTheme() === "dark" ? "light" : "dark";
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).backgroundColor;
   try {
-    sessionStorage.setItem("theme", root.dataset.theme);
+    sessionStorage.setItem("homepage:color-mode", root.dataset.profileMode);
   } catch (error) {
     // The switch still works when storage is unavailable.
   }

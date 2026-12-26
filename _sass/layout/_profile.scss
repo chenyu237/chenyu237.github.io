@@ -7,7 +7,7 @@
   --global-link-color-visited: #246b7c;
 }
 
-html:not([data-theme="light"]) {
+html:not([data-profile-mode="light"]) {
   --profile-muted: #b2b9bf;
   --profile-accent: #83c6d6;
   --profile-tint: #24363b;
@@ -360,7 +360,7 @@ html { scroll-padding-top: 100px; }
 .profile-entry__logo-link--xjtlu-shield .profile-entry__logo,
 .profile-entry__logo-link--tsinghua-emblem .profile-entry__logo,
 .profile-entry__logo-link--ruc-emblem .profile-entry__logo { filter: url(#crest-remove-white); }
-html:not([data-theme="light"]) {
+html:not([data-profile-mode="light"]) {
   .profile-entry__logo-link--ut-seal { --seal-ring: #ffb373; }
   .profile-entry__logo-link--cmu-seal { --seal-ring: #ffd073; }
   .profile-entry__logo-link--university-wordmark .profile-entry__logo,

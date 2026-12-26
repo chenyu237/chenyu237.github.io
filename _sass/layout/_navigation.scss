@@ -332,8 +332,8 @@
 }
 
 html.no-js #theme-toggle,
-html[data-theme="dark"] #theme-toggle .fa-sun,
-html[data-theme="light"] #theme-toggle .fa-moon { display: none; }
+html[data-profile-mode="dark"] #theme-toggle .fa-sun,
+html[data-profile-mode="light"] #theme-toggle .fa-moon { display: none; }
 
 /*
    Navigation list

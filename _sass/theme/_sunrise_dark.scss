@@ -39,7 +39,7 @@ $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
 /* Sunset dark theme CSS variables */
-html[data-theme="dark"] {
+html[data-profile-mode="dark"] {
     --global-base-color                 : #{$primary-color};
     --global-bg-color                   : #{$background};
     --global-footer-bg-color            : #{$footer};
