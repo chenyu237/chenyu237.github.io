@@ -7,10 +7,12 @@ education:
         url: "https://www.utexas.edu/"
         style: "university-wordmark"
     program: "B.S. in Informatics"
-    dates: "Aug. 2026 – Aug. 2028 (expected)"
+    dates: "Aug. 2026 – Aug. 2028"
+    status: "Expected"
     detail: "Human-Centered Data Science concentration"
+    gpa: "4.00/4.00"
   - institution: "University of Liverpool & Xi’an Jiaotong-Liverpool University"
-    status: "transferred out"
+    status: "Transferred Out"
     logos:
       - name: "University of Liverpool"
         image: "/images/institutions/liverpool-selected.png"
@@ -22,7 +24,7 @@ education:
         style: "xjtlu-shield"
     program: "BSc Information and Computing Science"
     dates: "Sept. 2024 – Jun. 2026"
-    detail: "GPA: 3.92/4.00"
+    gpa: "3.92/4.00"
 
 awards:
   - year: 2026
@@ -43,6 +45,40 @@ awards:
 
 experience:
   - role: "Research Assistant"
+    institution: "The University of Texas at Austin"
+    group: "School of Information"
+    group_url: "https://ischool.utexas.edu/"
+    logos:
+      - name: "The University of Texas at Austin"
+        image: "/images/institutions/ut-austin-seal.png"
+        url: "https://www.utexas.edu/"
+        style: "ut-seal"
+    dates: "Dec. 2026 – Present"
+    research: "AI-generated text detection."
+    mentors:
+      - name: "Shenzhe Zhu"
+        url: "https://shenzhezhu.github.io/"
+    advisors:
+      - name: "Jiaxin Pei"
+        url: "https://jiaxin-pei.github.io/"
+  - role: "Research Assistant"
+    institution: "Carnegie Mellon University"
+    group: "Language Technologies Institute"
+    group_url: "https://lti.cmu.edu/"
+    logos:
+      - name: "Carnegie Mellon University"
+        image: "/images/institutions/cmu-selected.jpg"
+        url: "https://www.cmu.edu/"
+        style: "cmu-seal"
+    dates: "Dec. 2026 – Present"
+    research: "protective prompt injection."
+    mentors:
+      - name: "Mingqian Zheng"
+        url: "https://eeelisa.github.io/"
+    advisors:
+      - name: "Maarten Sap"
+        url: "https://maartensap.com/"
+  - role: "Research Assistant"
     institution: "Tsinghua University"
     group: "THUNLP"
     group_url: "https://nlp.csai.tsinghua.edu.cn/"
@@ -53,11 +89,12 @@ experience:
         style: "tsinghua-emblem"
     dates: "Jul. 2026 – Present"
     research: "Social intelligence and legal AI."
-    advisors:
+    mentors:
       - name: "Yuxiao Ye"
         url: "https://yeyuxiao.github.io/"
       - name: "Huiyuan Xie"
         url: "https://huiyuanxie.github.io/"
+    advisors:
       - name: "Zhiyuan Liu"
         url: "https://nlp.csai.tsinghua.edu.cn/~lzy/"
   - role: "Research Assistant"
@@ -66,13 +103,17 @@ experience:
     group_url: "https://eng.ox.ac.uk/"
     logos:
       - name: "University of Oxford"
-        image: "/images/institutions/oxford.png"
+        image: "/images/institutions/oxford-crest.jpg"
         url: "https://www.ox.ac.uk/"
-    dates: "Oct. 2025 – Sept. 2026"
+        style: "oxford-crest"
+    dates: "Jan. 2026 – Dec. 2026"
     research: "LLM agents and computational social science."
-    advisors:
+    mentors:
       - name: "Zhenfei Yin"
         url: "https://yinzhenfei.github.io/"
+    advisors:
+      - name: "Philip Torr"
+        url: "https://eng.ox.ac.uk/people/philip-torr"
   - role: "Research Assistant"
     institution: "Renmin University of China"
     group: "AIM3 Lab"

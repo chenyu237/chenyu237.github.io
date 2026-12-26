@@ -2,7 +2,6 @@
 layout: homepage
 permalink: /
 title: "About Me"
-title_icon: "👋"
 description: "Chenyu Li is an undergraduate in Informatics at UT Austin, interested in large language models, responsible AI, computational social science, AI+X, and LLM evaluation."
 author_profile: true
 redirect_from:
@@ -10,17 +9,20 @@ redirect_from:
   - /about.html
 ---
 
-I am an undergraduate student in Informatics at the [School of Computing, The University of Texas at Austin](https://computing.utexas.edu/), concentrating in Human-Centered Data Science.
+<span aria-hidden="true">👋</span> Hi!
+{: .profile-greeting}
 
-My research interests focus on the capabilities, safety, and societal implications of large language models. I have had the fortune to work with many amazing research mentors and collaborators, including [Yuxiao Ye](https://yeyuxiao.github.io/), [Huiyuan Xie](https://huiyuanxie.github.io/), [Zhiyuan Liu](https://nlp.csai.tsinghua.edu.cn/~lzy/), [Zhenfei Yin](https://yinzhenfei.github.io/), [Wenxuan Wang](https://jarviswang94.github.io/index.html), [Fangzhao Wu](https://www.microsoft.com/en-us/research/people/fangzwu/), [Xing Xie](https://scholar.google.com/citations?user=5EQfAFIAAAAJ), and many others.
+I am Chenyu Li, an undergraduate at [The University of Texas at Austin](https://www.utexas.edu/). I study Informatics in the [School of Computing](https://computing.utexas.edu/), with a concentration in Human-Centered Data Science.
 
-I’m always enthusiastic about collaborating with researchers from diverse fields. If you’re interested in working together, feel free to reach out at [chenyu157@utexas.edu](mailto:chenyu157@utexas.edu).
+My research explores what large language models can do, how they affect society, and how we can develop and use them responsibly. As AI systems become more capable, I’m increasingly interested in how autonomous agents can advance scientific research and help automate AI alignment.
+
+I’m deeply grateful to my advisors, mentors, collaborators, and everyone who has supported me along the way. I hope to pay it forward in whatever ways I can. If you’d like to discuss research ideas, explore potential collaborations, or simply chat about getting started in research or transferring to another university, please feel free to reach out at [chenyu157@utexas.edu](mailto:chenyu157@utexas.edu).
 
 ## <span class="profile-section-icon" aria-hidden="true">🔬</span> Research Interests
 {: #research-interests}
 
 - **Agents:** developing long-horizon AI agents for complex tasks, including scientific discovery and AI-for-AI research.
-- **Responsible AI:** studying model safety, alignment, and reliability.
+- **Responsible AI:** studying model safety, alignment, reliability, and responsible use of AI.
 - **Computational social science:** investigating human behavior, social dynamics, and the societal impacts of AI.
 - **AI+X:** integrating AI with other disciplines, such as law and psychology, to address domain-specific challenges.
 - **LLM evaluation:** assessing model capabilities, limitations, and behaviors across these research directions and diverse contexts.
@@ -34,11 +36,11 @@ I’m always enthusiastic about collaborating with researchers from diverse fiel
     {% include personal-logos.html logos=entry.logos %}
     <div class="profile-entry__body">
     <div class="profile-entry__heading">
-      <h3>{{ entry.institution | escape }}{% if entry.status %} <span class="profile-education__status">({{ entry.status | escape }})</span>{% endif %}</h3>
-      <span class="profile-entry__date">{{ entry.dates | escape }}</span>
+      <h3>{{ entry.institution | escape }}</h3>
+      <span class="profile-entry__date">{{ entry.dates | escape }}{% if entry.status %} ({{ entry.status | escape }}){% endif %}</span>
     </div>
-    <p>{{ entry.program | escape }}</p>
-    <p class="profile-entry__detail">{{ entry.detail | escape }}</p>
+    <p>{{ entry.program | escape }}{% if entry.detail %}, {{ entry.detail | escape }}{% endif %}</p>
+    <p class="profile-entry__detail">GPA: {{ entry.gpa | escape }}</p>
     </div>
   </div>
 {% endfor %}

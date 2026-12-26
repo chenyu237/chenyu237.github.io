@@ -2,7 +2,7 @@
 
 Personal website built with [Academic Pages](https://github.com/academicpages/academicpages.github.io), Jekyll, and GitHub Pages.
 
-The homepage contains About Me, Research Interests, Education, Publications, Honors & Awards, and Selected Experience. Experience entries combine academic and industry roles, with the role, institution and group in the title, followed by dates, a short research description, and advisor links.
+The homepage contains About Me, Research Interests, Education, Publications, Honors & Awards, and Selected Experience. Each experience lists the role, institution, group, dates, research topics, and links to mentors and advisors from the `mentors` and `advisors` lists in `_data/profile.yml`.
 
 ## Update content
 
@@ -12,7 +12,7 @@ The homepage contains About Me, Research Interests, Education, Publications, Hon
 | About Me and Research Interests | `_pages/about.md` |
 | Education, honors, and experience | `_data/profile.yml` |
 | Publications | `_data/publications.yml` |
-| CV PDF and its preview page | `CV.pdf`, `_pages/cv.html`, `assets/cv/chenyu-li-cv-preview.png` |
+| CV PDF and its preview page | `CV.pdf`, `_pages/cv.html`, `assets/cv/` |
 | Section navigation | `_data/navigation.yml` |
 | Homepage layout and styling | `_layouts/homepage.html`, `_sass/layout/_profile.scss` |
 
@@ -22,15 +22,16 @@ The current `images/chenyu-li.jpg` preserves the supplied photo. `author.avatar_
 
 Education and experience entries support a `logos` list with `name`, `image`, and `url`. Logos are stored locally under `images/institutions/` and link to the corresponding institution. Education keeps the compact Xi’an Jiaotong-Liverpool shield beside the Liverpool wordmark, with the logo group above the text on mobile. Experience entries each show one institution mark in a compact left column, including on mobile, with consistent centers and text alignment. Desktop circular crests are 86px and solid marks are 80px within an 88px column, followed by a 16px gap to the text; the column scales to 72px or 64px on smaller screens. The optional `style` field supports wider wordmarks and CSS framing for crests with large white margins. Experience entries also use `group_url` to retain links on lab or department names. The main stylesheet URL includes the build timestamp so deployments load updated logo sizing instead of cached CSS.
 
-The supplied `CV.pdf` is published unchanged and linked from `/cv/`. The CV page displays a full-page preview and offers direct PDF viewing and downloading. Both the navigation and author sidebar link to this page. The original template's example CV page and sample files remain excluded from the generated site.
+The supplied `CV.pdf` is published unchanged and linked from `/cv/`. The CV page displays both pages and offers direct PDF viewing and downloading. Each preview links to its corresponding PDF page. Both the navigation and author sidebar link to this page. The original template's example CV page and sample files remain excluded from the generated site.
 
-After replacing the current one-page `CV.pdf`, regenerate its preview with Poppler before deploying, so the preview and downloadable file stay in sync:
+After replacing `CV.pdf`, regenerate both previews with Poppler before deploying.
 
 ```powershell
 pdftoppm -f 1 -singlefile -r 144 -png CV.pdf assets/cv/chenyu-li-cv-preview
+pdftoppm -f 2 -singlefile -r 144 -png CV.pdf assets/cv/chenyu-li-cv-preview-2
 ```
 
-If the CV grows beyond one page, add previews for the additional pages and update the page images and their alt text in `_pages/cv.html`.
+If the page count changes, update the `previews` list in `_pages/cv.html` to match the images in page order. The page numbers in the links and alt text follow this list.
 
 ## Preview on Windows with Docker
 
@@ -73,7 +74,7 @@ The compact awards list and a single award icon were informed by [Hao Chen's hom
 
 The standalone CV page's preview and download/open controls were informed by [Jonas Frey's CV page](https://jonasfrey96.github.io/cv/) and [Bivek Pradhan's CV page](https://bivekpradhan.github.io/cv/).
 
-Institution and lab artwork was copied from the following sources without redrawing. The Liverpool and Xi’an Jiaotong-Liverpool education images were selected by Chenyu. Selected Experience displays only the Tsinghua, Oxford, Renmin, and Microsoft institution marks; the lab and department names remain linked in the text. Source images retain their original pixels and aspect ratios. CSS accounts for each source's white margins and balances the circular and solid marks. Inline SVG filters in `_includes/crest-filters.html` remove the Tsinghua and Renmin images' white backgrounds; dark mode uses lighter purple and red linework for contrast. Experience logo containers are transparent in both themes. Previously used lab artwork remains available locally, with its sources recorded below.
+Education uses the horizontal UT Austin wordmark and the two Liverpool images selected by Chenyu. Selected Experience uses one institution mark per entry, with the lab or department linked in the text. SVG filters in `_includes/crest-filters.html` remove white backgrounds and brighten the university marks in dark mode. The Oxford crest keeps its original proportions at the same width as the circular seals. The sources below include previously used lab artwork.
 
 | Local asset | Source |
 | --- | --- |
@@ -82,6 +83,10 @@ Institution and lab artwork was copied from the following sources without redraw
 | `aim3-wordmark.png` | [Complete AIM3 official wordmark](https://www.ruc-aim3.com/assets/logo/aim3-logo-all.png) |
 | `ruc-emblem.png` | [Renmin University official visual identity crest](https://www.ruc.edu.cn/template/1/out/imgs/VI/1.png) |
 | `oxford.png` | [Oxford website crest](https://www.cs.ox.ac.uk/apple-touch-icon-114x114.png) |
+| `oxford-crest.jpg` | White-background belted crest embedded on the [cover of a thesis in the Oxford Research Archive](https://ora.ox.ac.uk/objects/uuid%3A58a212c5-47bc-4caf-8e69-d35c5b4be6c4/files/m7ab95b47deb119e18d837dd8b30f0f52#page=1) |
+| `cmu-selected.jpg` | [Carnegie Mellon University seal selected by Chenyu](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlqVHx787Rbif4yj9N8JNyWJf6jdi3R4CsN64JhEoM4Q&s) |
+| `ut-austin-seal.png` | [UT Austin seal selected by Chenyu](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUYON_2FwQ8PIXCUEoAgfvjHAURKbxvHvhwTHYy7gINg&s) |
+| `ut-austin.png` | [UT Austin website shield](https://www.utexas.edu/android-chrome-512x512.png) |
 | `oxford-engineering.svg` | [Oxford Department of Engineering Science logo](https://eng.ox.ac.uk/images/logo.svg) |
 | `microsoft.svg` | [Microsoft's downloadable symbol](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_mssymbol_19.svg) |
 | `ut-austin-wordmark.svg` | [UT Austin Brand Center](https://umac.utexas.edu/brand-center/university-csu-wordmarks/) · [official horizontal wordmark](https://umac.utexas.edu/wp-content/themes/bellmont/dist/images/utexas-primary-horizontal-logo.svg) |

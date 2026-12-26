@@ -6,7 +6,9 @@ permalink: /cv/
 author_profile: true
 body_class: cv-document
 pdf: /CV.pdf
-preview: /assets/cv/chenyu-li-cv-preview.png
+previews:
+  - /assets/cv/chenyu-li-cv-preview.png
+  - /assets/cv/chenyu-li-cv-preview-2.png
 redirect_from:
   - /resume
   - /resume/
@@ -23,6 +25,8 @@ redirect_from:
   </a>
 </div>
 
-<a class="cv-preview" href="{{ pdf_url }}" target="_blank" rel="noopener" aria-label="Open Chenyu Li's full CV as a PDF in a new tab">
-  <img src="{{ page.preview | relative_url }}?v={{ cv_version }}" alt="Chenyu Li's curriculum vitae, page 1 of 1. Open the PDF to read, zoom, or select text." width="1224" height="1584" fetchpriority="high" decoding="async">
+{% for preview in page.previews %}
+<a class="cv-preview" href="{{ pdf_url }}#page={{ forloop.index }}" target="_blank" rel="noopener">
+  <img src="{{ preview | relative_url }}?v={{ cv_version }}" alt="Chenyu Li's curriculum vitae, page {{ forloop.index }} of {{ forloop.length }}. Open the PDF in a new tab." width="1224" height="1584" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
 </a>
+{% endfor %}

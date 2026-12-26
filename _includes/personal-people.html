@@ -1,0 +1,7 @@
+{%- for person in include.people -%}
+  {%- unless forloop.first -%}
+    {%- if forloop.last -%}
+      {%- if forloop.length > 2 -%},{%- endif %} and {% else %}, {% endif -%}
+  {%- endunless -%}
+  <a class="profile-person" href="{{ person.url | escape }}">{{ person.name | escape }}</a>
+{%- endfor -%}

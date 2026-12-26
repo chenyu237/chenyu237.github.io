@@ -2,15 +2,29 @@
 
 <meta charset="utf-8">
 
+<meta name="theme-color" content="">
+<script>
+  /* Resolve the tab's theme once, before setting any page or browser colors. */
+  (function (root) {
+    var theme = 'dark';
+    try {
+      if (sessionStorage.getItem('theme') === 'light') theme = 'light';
+    } catch (error) { /* Use the default when storage is unavailable. */ }
+    root.dataset.theme = theme;
+    root.classList.replace('no-js', 'js');
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#474747' : '#ffffff';
+  })(document.documentElement);
+</script>
+<style>
+  html { color-scheme: dark; background-color: var(--global-bg-color, #474747); }
+  html[data-theme="light"] { color-scheme: light; background-color: var(--global-bg-color, #fff); }
+</style>
+
 {% include seo.html %}
 
 <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-</script>
 
 <!-- For all browsers -->
 <link rel="stylesheet" href="{{ base_path }}/assets/css/main.css?v={{ site.time | date: '%s' }}">

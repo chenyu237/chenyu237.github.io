@@ -189,7 +189,7 @@
     }
   }
 
-  button {
+  > button {
     position: absolute;
     height: 2.5rem;
     right: 0;
@@ -211,7 +211,6 @@
 
       &:first-child {
         font-weight: bold;
-        text-wrap: wrap;
 
         a {
           margin-left: 0;
@@ -225,13 +224,20 @@
       }
     }
 
-    #theme-toggle {
-      a {
-        width: 25px;
-        display: flex;
-        justify-content: center;
-        cursor: pointer;
-      }
+    #theme-toggle button {
+      display: grid;
+      place-items: center;
+      margin-left: 1rem;
+      padding: 0.5rem 0;
+      width: 25px;
+      font: inherit;
+      background: transparent;
+      border: 0;
+      color: var(--global-masthead-link-color);
+      cursor: pointer;
+
+      &:hover { color: var(--global-masthead-link-color-hover); }
+      &:focus-visible { outline: 2px solid var(--profile-accent); }
     }
 
     a {
@@ -319,6 +325,15 @@
   }
 }
 
+
+// Before the menu measures its links, use the compact layout on narrow screens.
+@media (max-width: 600px) {
+  html.js .greedy-nav:not(.is-ready) .visible-links > li:not(.persist) { display: none; }
+}
+
+html.no-js #theme-toggle,
+html[data-theme="dark"] #theme-toggle .fa-sun,
+html[data-theme="light"] #theme-toggle .fa-moon { display: none; }
 
 /*
    Navigation list
